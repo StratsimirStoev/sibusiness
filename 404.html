@@ -6,11 +6,20 @@
   <title>Страницата не е намерена — SI Business</title>
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#0f172a">
-  <link rel="icon" type="image/svg+xml" href="/assets/icon-app.svg">
+  <!-- GitHub Pages serves this page for any missing URL, at any depth. Set <base> to the site root so the
+       relative asset paths below work both on the github.io project subpath and on the custom domain. -->
+  <script>
+    (function () {
+      var seg = location.pathname.split('/')[1];
+      var root = /\.github\.io$/.test(location.hostname) && seg ? '/' + seg + '/' : '/';
+      document.write('<base href="' + root + '">');
+    })();
+  </script>
+  <link rel="icon" type="image/svg+xml" href="assets/icon-app.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
   <style>
     .nf { min-height: 100vh; display: grid; place-items: center; text-align: center; padding: 40px 20px; }
     .nf .logo { width: 220px; margin: 0 auto 48px; }
@@ -23,7 +32,7 @@
   <main class="hero nf">
     <div class="hero-bg" aria-hidden="true"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span></div>
     <div style="position:relative">
-      <a href="/" aria-label="SI Business — начало">
+      <a href="./" aria-label="SI Business — начало">
         <svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 268 64" role="img" aria-label="SI Business">
           <path d="M50,12 H24 a10,10 0 0 0 0,20 H40 a10,10 0 0 1 0,20 H14" fill="none" stroke="#5b93ff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
           <circle cx="52" cy="12" r="6" fill="#a27cff"/>
@@ -35,7 +44,7 @@
       <div class="code grad">404</div>
       <h1>Тази страница не съществува</h1>
       <p>Възможно е адресът да е сгрешен или страницата да е преместена. Всичко важно ще намерите на началната страница.</p>
-      <a class="btn btn-primary" href="/">Към началото
+      <a class="btn btn-primary" href="./">Към началото
         <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
     </div>

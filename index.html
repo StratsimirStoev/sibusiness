@@ -2,9 +2,9 @@
 <html lang="bg">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>SI Business — Вашият партньор в дигиталния растеж</title>
-  <meta name="description" content="SI Business — вашият партньор в дигиталния растеж. Консултиране, онлайн магазини, дигитален маркетинг, софтуер за управление на бизнес процеси и интеграция на системи. Безплатна консултация.">
+  <meta name="description" content="SI Business — вашият партньор в дигиталния растеж. Дигитална стратегия, ERP и CRM системи (включително SAP), софтуер по поръчка, интеграции, онлайн продажби и маркетинг — за търговия, автомобили, имоти, производство, дистрибуция и услуги.">
   <meta name="theme-color" content="#0f172a">
   <link rel="canonical" href="https://sibusiness.bg/">
   <link rel="icon" type="image/svg+xml" href="assets/icon-app.svg">
@@ -15,11 +15,25 @@
   <meta property="og:site_name" content="SI Business">
   <meta property="og:url" content="https://sibusiness.bg/">
   <meta property="og:title" content="SI Business — Вашият партньор в дигиталния растеж">
-  <meta property="og:description" content="SI Business — вашият партньор в дигиталния растеж. Консултиране, онлайн магазини, дигитален маркетинг, софтуер за бизнес процеси и интеграция на системи.">
+  <meta property="og:description" content="Дигиталната инфраструктура на вашия бизнес — от стратегията до внедряването. ERP и CRM (включително SAP), софтуер по поръчка, интеграции, онлайн продажби и маркетинг.">
   <meta property="og:image" content="https://sibusiness.bg/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
+
+  <script>
+    /* Runs before paint: enables reveal styles and the one-time intro (skipped on repeat visits and with reduced motion) */
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      try {
+        if (!sessionStorage.getItem('sib-intro') && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          d.classList.add('intro');
+          sessionStorage.setItem('sib-intro', '1');
+        }
+      } catch (e) {}
+    })();
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -44,13 +58,25 @@
       { "@type": "ContactPoint", "contactType": "sales", "email": "stratsimir.stoev@sibusiness.bg", "availableLanguage": "bg" }
     ],
     "areaServed": "BG",
-    "description": "Дигитална стратегия и консултиране, онлайн магазини, дигитален маркетинг, софтуер за управление на бизнес процеси и интеграция на системи."
+    "knowsAbout": ["Дигитална стратегия", "ERP системи", "SAP", "CRM системи", "Софтуер по поръчка", "Интеграция на системи", "Автоматизация на процеси", "Онлайн магазини", "Дигитален маркетинг", "Облак и сигурност"],
+    "description": "Дигитална стратегия, ERP и CRM системи (включително SAP), софтуер по поръчка, интеграции и данни, онлайн продажби и маркетинг, поддръжка и сигурност — за бизнеси от всички сектори."
   }
   </script>
 </head>
 <body>
 
 <a class="skip" href="#main">Към съдържанието</a>
+
+<!-- One-time intro: the S draws itself, then the curtain lifts -->
+<div class="intro-screen" aria-hidden="true">
+  <svg viewBox="0 0 268 64" class="intro-logo">
+    <path class="i-path" d="M50,12 H24 a10,10 0 0 0 0,20 H40 a10,10 0 0 1 0,20 H14" fill="none" stroke="#5b93ff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle class="i-dot d1" cx="52" cy="12" r="6" fill="#a27cff"/>
+    <circle class="i-dot d2" cx="12" cy="52" r="6" fill="#a27cff"/>
+    <circle class="i-dot d3" cx="32" cy="32" r="4.5" fill="#34d399"/>
+    <text class="i-word" x="78" y="43" font-family="Montserrat,'Segoe UI',Arial,sans-serif" font-size="31" fill="#ffffff"><tspan font-weight="800">SI</tspan><tspan font-weight="500"> Business</tspan></text>
+  </svg>
+</div>
 
 <!-- ============ HEADER ============ -->
 <header class="site-header" id="top">
@@ -71,9 +97,10 @@
     </button>
 
     <nav id="nav" class="nav" aria-label="Основна навигация">
-      <a href="#uslugi">Услуги</a>
+      <a href="#resheniya">Решения</a>
+      <a href="#industrii">Индустрии</a>
       <a href="#proces">Процес</a>
-      <a href="#potok">Автоматизация</a>
+      <a href="#zashto">Защо нас</a>
       <a href="#vaprosi">Въпроси</a>
       <a class="btn btn-sm btn-light" href="#kontakt">Безплатна консултация</a>
     </nav>
@@ -89,418 +116,364 @@
     <div class="hero-copy">
       <p class="eyebrow"><span class="dot"></span> <span><span class="si">S</span>ales and <span class="si">I</span>nnovation in Business</span></p>
       <h1>
-        <span class="ln" style="--l:0"><span>Изграждаме</span></span>
-        <span class="ln" style="--l:1"><span>и свързваме</span></span>
-        <span class="ln" style="--l:2"><span class="grad">дигиталния</span></span>
-        <span class="ln" style="--l:3"><span><span class="grad">ви бизнес</span>.</span></span>
+        <span class="ln" style="--l:0"><span>Дигиталната</span></span>
+        <span class="ln" style="--l:1"><span>инфраструктура</span></span>
+        <span class="ln" style="--l:2"><span>на вашия бизнес.</span></span>
+        <span class="ln ln-sub" style="--l:3"><span class="grad">От стратегията до внедряването.</span></span>
       </h1>
       <p class="slogan">Вашият партньор в дигиталния растеж</p>
       <p class="lead">
-        Консултираме, изграждаме и свързваме: онлайн магазини, дигитален маркетинг,
-        софтуер за управление и връзки между системите. Вие развивате бизнеса —
-        ние правим така, че всичко да работи заедно.
+        Консултираме, внедряваме и изграждаме системите, на които работи бизнесът ви:
+        ERP и CRM — включително SAP, софтуер по поръчка, интеграции, онлайн продажби и маркетинг.
       </p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="#kontakt">Безплатна консултация
           <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
-        <a class="btn btn-ghost" href="#uslugi">Какво правим</a>
+        <a class="btn btn-ghost" href="#resheniya">Нашите решения</a>
       </div>
-      <ul class="hero-points">
-        <li>Един партньор за всичко дигитално</li>
-        <li>Системи, които работят заедно</li>
-        <li>Ясна цена и срокове предварително</li>
-      </ul>
+      <div class="hero-ind">
+        <span class="hi-label">За бизнеси в</span>
+        <a href="#industrii" data-tab-link="0">Търговия</a><a href="#industrii" data-tab-link="1">Автомобили</a><a href="#industrii" data-tab-link="2">Имоти</a><a href="#industrii" data-tab-link="3">Производство</a><a href="#industrii" data-tab-link="4">Дистрибуция</a><a href="#industrii" data-tab-link="5">Услуги</a>
+      </div>
     </div>
 
-    <!-- Hub illustration: the connected S in the middle, six service nodes around it -->
+    <!-- Architecture graph: the business system in the centre, departments around it -->
     <div class="hero-art" aria-hidden="true">
-      <svg class="hub anim" viewBox="0 0 600 560" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <radialGradient id="hubGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0" stop-color="#7c3aed" stop-opacity=".45"/>
-            <stop offset="1" stop-color="#7c3aed" stop-opacity="0"/>
-          </radialGradient>
-          <linearGradient id="hubRing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
-        </defs>
-
-        <circle cx="300" cy="280" r="200" fill="none" stroke="rgba(148,163,184,.12)" stroke-dasharray="3 9" class="orbit"/>
-
-        <g class="spokes">
-          <path id="sp0" d="M300 280 L300 60"/>
-          <path id="sp1" d="M300 280 L500 170"/>
-          <path id="sp2" d="M300 280 L500 390"/>
-          <path id="sp3" d="M300 280 L300 500"/>
-          <path id="sp4" d="M300 280 L100 390"/>
-          <path id="sp5" d="M300 280 L100 170"/>
-        </g>
-
-        <g class="packets">
-          <circle r="5" fill="#34d399"><animateMotion dur="2.6s" repeatCount="indefinite" begin="0s"><mpath href="#sp0"/></animateMotion></circle>
-          <circle r="5" fill="#a27cff"><animateMotion dur="2.6s" repeatCount="indefinite" begin="-.9s" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#sp1"/></animateMotion></circle>
-          <circle r="5" fill="#34d399"><animateMotion dur="2.6s" repeatCount="indefinite" begin="-1.7s"><mpath href="#sp2"/></animateMotion></circle>
-          <circle r="5" fill="#a27cff"><animateMotion dur="2.6s" repeatCount="indefinite" begin="-.4s" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#sp3"/></animateMotion></circle>
-          <circle r="5" fill="#34d399"><animateMotion dur="2.6s" repeatCount="indefinite" begin="-1.2s"><mpath href="#sp4"/></animateMotion></circle>
-          <circle r="5" fill="#a27cff"><animateMotion dur="2.6s" repeatCount="indefinite" begin="-2s" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#sp5"/></animateMotion></circle>
-        </g>
-
-        <circle cx="300" cy="280" r="150" fill="url(#hubGlow)" class="glow"/>
-        <circle cx="300" cy="280" r="104" fill="#0d1528" stroke="url(#hubRing)" stroke-width="2"/>
-        <circle cx="300" cy="280" r="104" fill="none" stroke="#5b93ff" stroke-opacity=".5" class="ping"/>
-
-        <g transform="translate(229.6 209.6) scale(2.2)">
-          <path class="s-draw" d="M50,12 H24 a10,10 0 0 0 0,20 H40 a10,10 0 0 1 0,20 H14" fill="none" stroke="#5b93ff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pathLength="100"/>
-          <circle class="s-node n-a" cx="52" cy="12" r="6" fill="#a27cff"/>
-          <circle class="s-node n-b" cx="12" cy="52" r="6" fill="#a27cff"/>
-          <circle class="s-node n-c" cx="32" cy="32" r="4.5" fill="#34d399"/>
-        </g>
-
-        <g class="nodes">
-          <g class="hn" style="--k:0"><rect x="218" y="38" width="164" height="44" rx="22"/><circle cx="244" cy="60" r="6"/><text x="258" y="66">Консултиране</text></g>
-          <g class="hn" style="--k:1"><rect x="418" y="148" width="164" height="44" rx="22"/><circle cx="444" cy="170" r="6"/><text x="458" y="176">Изграждане</text></g>
-          <g class="hn" style="--k:2"><rect x="418" y="368" width="164" height="44" rx="22"/><circle cx="444" cy="390" r="6"/><text x="458" y="396">Маркетинг</text></g>
-          <g class="hn" style="--k:3"><rect x="218" y="478" width="164" height="44" rx="22"/><circle cx="244" cy="500" r="6"/><text x="258" y="506">Магазини</text></g>
-          <g class="hn" style="--k:4"><rect x="18" y="368" width="164" height="44" rx="22"/><circle cx="44" cy="390" r="6"/><text x="58" y="396">Софтуер</text></g>
-          <g class="hn" style="--k:5"><rect x="18" y="148" width="164" height="44" rx="22"/><circle cx="44" cy="170" r="6"/><text x="58" y="176">Интеграции</text></g>
-        </g>
-      </svg>
+      <div class="graph graph-hero" data-graph data-packets data-rx="0.40" data-ry="0.41">
+        <svg class="g-lines anim"></svg>
+        <div class="g-core g-core-hero">
+          <svg viewBox="0 0 64 64" class="core-mark">
+            <path class="s-draw" d="M50,12 H24 a10,10 0 0 0 0,20 H40 a10,10 0 0 1 0,20 H14" fill="none" stroke="#5b93ff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pathLength="100"/>
+            <circle class="s-node n-a" cx="52" cy="12" r="6" fill="#a27cff"/>
+            <circle class="s-node n-b" cx="12" cy="52" r="6" fill="#a27cff"/>
+            <circle class="s-node n-c" cx="32" cy="32" r="4.5" fill="#34d399"/>
+          </svg>
+          <span class="core-label">ERP · ядро</span>
+        </div>
+        <ul class="g-nodes">
+          <li class="g-node" style="--k:0"><i></i>Продажби и CRM</li>
+          <li class="g-node" style="--k:1"><i></i>Онлайн канали</li>
+          <li class="g-node" style="--k:2"><i></i>Склад</li>
+          <li class="g-node" style="--k:3"><i></i>Производство</li>
+          <li class="g-node" style="--k:4"><i></i>Финанси</li>
+          <li class="g-node" style="--k:5"><i></i>Анализи</li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ============ TICKER ============ -->
+<!-- ============ CAPABILITIES STRIP ============ -->
 <div class="ticker" aria-hidden="true">
-  <div class="ticker-track">
-    <ul><li>Консултиране</li><li>Дигитална стратегия</li><li>Онлайн магазини</li><li>Реклами</li><li>Класиране в търсачките</li><li>Социални мрежи</li><li>Софтуер за бизнеса</li><li>Автоматизации</li><li>Интеграция на системи</li><li>Еконт · Спиди · BoxNow</li></ul>
-    <ul><li>Консултиране</li><li>Дигитална стратегия</li><li>Онлайн магазини</li><li>Реклами</li><li>Класиране в търсачките</li><li>Социални мрежи</li><li>Софтуер за бизнеса</li><li>Автоматизации</li><li>Интеграция на системи</li><li>Еконт · Спиди · BoxNow</li></ul>
+  <div class="ticker-mask">
+    <div class="ticker-track">
+      <ul><li>ERP системи</li><li>SAP</li><li>CRM</li><li>Софтуер по поръчка</li><li>Интеграции</li><li>Автоматизация</li><li>Е-търговия</li><li>Дигитален маркетинг</li><li>Данни и анализи</li><li>Облак и сигурност</li></ul>
+      <ul><li>ERP системи</li><li>SAP</li><li>CRM</li><li>Софтуер по поръчка</li><li>Интеграции</li><li>Автоматизация</li><li>Е-търговия</li><li>Дигитален маркетинг</li><li>Данни и анализи</li><li>Облак и сигурност</li></ul>
+    </div>
   </div>
 </div>
 
-<!-- ============ SERVICES ============ -->
-<section class="section section-dark" id="uslugi">
+<!-- ============ SOLUTIONS ============ -->
+<section class="section" id="resheniya">
   <div class="wrap">
-    <header class="section-head" data-reveal>
-      <p class="kicker kicker-light">Какво правим</p>
-      <h2>Шест направления. Един партньор.</h2>
-      <p class="sub">От първия разговор до работещата система — поемаме всяко звено на дигиталния ви бизнес. Натиснете „Какво включва“, за да видите подробностите.</p>
+    <header class="section-head split" data-reveal>
+      <div>
+        <p class="kicker">Решения</p>
+        <h2>Всичко дигитално — с един партньор</h2>
+      </div>
+      <p class="sub">Шест направления, които покриват цялата дигитална страна на бизнеса — от плана до системите, които работят всеки ден. Отворете всяко, за да видите какво включва.</p>
     </header>
 
-    <div class="svc-grid" data-stagger>
-
-      <!-- 1. Consulting -->
-      <article class="svc" data-reveal>
-        <div class="mini m-consult" aria-hidden="true">
-          <svg viewBox="0 0 280 120">
-            <rect x="18" y="24" width="96" height="48" rx="14" class="bubble"/>
-            <path d="M40 72 l-6 14 l18 -14z" class="bubble"/>
-            <circle cx="48" cy="48" r="5" class="typing" style="--k:0"/>
-            <circle cx="66" cy="48" r="5" class="typing" style="--k:1"/>
-            <circle cx="84" cy="48" r="5" class="typing" style="--k:2"/>
-            <rect x="140" y="12" width="122" height="96" rx="12" class="doc"/>
-            <g style="--k:0"><circle cx="160" cy="34" r="7" class="ck"/><rect x="174" y="31" width="72" height="6" rx="3" class="ln"/></g>
-            <g style="--k:1"><circle cx="160" cy="54" r="7" class="ck"/><rect x="174" y="51" width="60" height="6" rx="3" class="ln"/></g>
-            <g style="--k:2"><circle cx="160" cy="74" r="7" class="ck"/><rect x="174" y="71" width="70" height="6" rx="3" class="ln"/></g>
-            <g style="--k:3"><circle cx="160" cy="94" r="7" class="ck"/><rect x="174" y="91" width="50" height="6" rx="3" class="ln"/></g>
-          </svg>
-        </div>
-        <span class="svc-num">01</span>
-        <h3>Дигитална стратегия и консултиране</h3>
-        <p>Преглеждаме как работи бизнесът ви днес и чертаем ясен план — какво да се направи, в какъв ред и с какъв бюджет.</p>
-        <button class="more" aria-expanded="false" aria-controls="more-1"><span>Какво включва</span><i aria-hidden="true"></i></button>
-        <div class="more-panel" id="more-1"><div><ul>
-          <li>Преглед на бизнеса и процесите — къде се губят време и пари</li>
-          <li>Дигитална стратегия с ясни цели и приоритети</li>
-          <li>Избор на подходящите програми и технологии</li>
-          <li>Бюджет и пътна карта стъпка по стъпка</li>
-          <li>Обучение на екипа за новите начини на работа</li>
+    <div class="pillars" data-stagger>
+      <article class="pillar" data-reveal>
+        <div class="p-top"><span class="p-num">01</span><svg class="p-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><path d="M12 10.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/></svg></div>
+        <h3>Консултиране и дигитална стратегия</h3>
+        <p>Ясна картина къде е бизнесът ви днес и план къде да стигне — преди първата инвестиция.</p>
+        <button class="more" aria-expanded="false" aria-controls="pl-1"><span>Какво включва</span><i aria-hidden="true"></i></button>
+        <div class="more-panel" id="pl-1"><div><ul>
+          <li>Одит на бизнеса, системите и данните</li>
+          <li>Бизнес анализ на процесите — къде се губят време и пари</li>
+          <li>Архитектура на системите — кое с какво се свързва</li>
+          <li>Избор на технологии и платформи</li>
+          <li>Пътна карта и бюджет по етапи</li>
+          <li>Управление на проекта от наша страна</li>
         </ul></div></div>
       </article>
 
-      <!-- 2. Every piece -->
-      <article class="svc" data-reveal>
-        <div class="mini m-build" aria-hidden="true">
-          <svg viewBox="0 0 280 120">
-            <rect x="48" y="26" width="56" height="30" rx="8" class="blk b1" style="--k:0"/>
-            <rect x="112" y="26" width="56" height="30" rx="8" class="blk b2" style="--k:1"/>
-            <rect x="176" y="26" width="56" height="30" rx="8" class="blk b3" style="--k:2"/>
-            <rect x="48" y="64" width="56" height="30" rx="8" class="blk b2" style="--k:3"/>
-            <rect x="112" y="64" width="56" height="30" rx="8" class="blk b3" style="--k:4"/>
-            <rect x="176" y="64" width="56" height="30" rx="8" class="blk b1" style="--k:5"/>
-            <rect x="40" y="18" width="200" height="84" rx="14" class="frame" pathLength="100"/>
-          </svg>
-        </div>
-        <span class="svc-num">02</span>
-        <h3>Цялостно изграждане на дигиталния бизнес</h3>
-        <p>От идеята до работещата система — един партньор за всяко звено, вместо много различни изпълнители.</p>
-        <button class="more" aria-expanded="false" aria-controls="more-2"><span>Какво включва</span><i aria-hidden="true"></i></button>
-        <div class="more-panel" id="more-2"><div><ul>
-          <li>Уебсайт или онлайн магазин</li>
-          <li>Вътрешни процеси и програми за екипа</li>
-          <li>Връзки между всички системи</li>
-          <li>Реклама и привличане на клиенти</li>
-          <li>Поддръжка и развитие след пускането</li>
-          <li>Едно лице за контакт за всичко</li>
+      <article class="pillar" data-reveal>
+        <div class="p-top"><span class="p-num">02</span><svg class="p-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M4 13h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1z"/><path d="M14 13h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-6a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1z"/></svg></div>
+        <h3>ERP и бизнес системи</h3>
+        <p>Една система за цялата фирма — продажби, склад, производство и финанси на едно място.</p>
+        <button class="more" aria-expanded="false" aria-controls="pl-2"><span>Какво включва</span><i aria-hidden="true"></i></button>
+        <div class="more-panel" id="pl-2"><div><ul>
+          <li>Внедряване на ERP — включително SAP и други водещи платформи</li>
+          <li>CRM за продажби, оферти и клиенти</li>
+          <li>Склад, производство и планиране на материали</li>
+          <li>Финанси и връзка със счетоводството</li>
+          <li>Пренасяне на данните от старите системи</li>
+          <li>Обучение на екипа и документация</li>
         </ul></div></div>
       </article>
 
-      <!-- 3. Marketing -->
-      <article class="svc" data-reveal>
-        <div class="mini m-mkt" aria-hidden="true">
-          <svg viewBox="0 0 280 120">
-            <line x1="24" y1="104" x2="214" y2="104" class="axis"/>
-            <rect x="34" y="84" width="18" height="20" rx="4" class="bar" style="--k:0"/>
-            <rect x="64" y="72" width="18" height="32" rx="4" class="bar" style="--k:1"/>
-            <rect x="94" y="76" width="18" height="28" rx="4" class="bar" style="--k:2"/>
-            <rect x="124" y="58" width="18" height="46" rx="4" class="bar" style="--k:3"/>
-            <rect x="154" y="46" width="18" height="58" rx="4" class="bar" style="--k:4"/>
-            <rect x="184" y="32" width="18" height="72" rx="4" class="bar" style="--k:5"/>
-            <polyline points="43,76 73,64 103,68 133,50 163,38 193,24" class="trend" pathLength="100"/>
-            <circle cx="244" cy="50" r="24" class="tg t1"/>
-            <circle cx="244" cy="50" r="15" class="tg t2"/>
-            <circle cx="244" cy="50" r="6" class="tg t3"/>
-          </svg>
-        </div>
-        <span class="svc-num">03</span>
-        <h3>Дигитален маркетинг и растеж</h3>
-        <p>Реклами, които водят купувачи, и ясни отчети кое работи — без харчене „на сляпо“.</p>
-        <button class="more" aria-expanded="false" aria-controls="more-3"><span>Какво включва</span><i aria-hidden="true"></i></button>
-        <div class="more-panel" id="more-3"><div><ul>
+      <article class="pillar" data-reveal>
+        <div class="p-top"><span class="p-num">03</span><svg class="p-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5"/><path d="m16 7 5 5-5 5"/><path d="M14 4l-4 16"/></svg></div>
+        <h3>Софтуер по поръчка</h3>
+        <p>Когато готовото не пасва — изграждаме точно това, от което бизнесът ви има нужда.</p>
+        <button class="more" aria-expanded="false" aria-controls="pl-3"><span>Какво включва</span><i aria-hidden="true"></i></button>
+        <div class="more-panel" id="pl-3"><div><ul>
+          <li>Уеб приложения и вътрешни системи</li>
+          <li>Мобилни приложения</li>
+          <li>Клиентски и партньорски портали</li>
+          <li>Автоматизация на процеси и одобрения</li>
+          <li>Решения с изкуствен интелект — документи, асистенти, прогнози</li>
+          <li>Изработеният софтуер остава ваша собственост</li>
+        </ul></div></div>
+      </article>
+
+      <article class="pillar" data-reveal>
+        <div class="p-top"><span class="p-num">04</span><svg class="p-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/><path d="M19 3.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/><path d="M12 15.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/><path d="M7.5 6h9M6.3 8.2l4.4 7.6M17.7 8.2l-4.4 7.6"/></svg></div>
+        <h3>Интеграции и данни</h3>
+        <p>Всички системи говорят помежду си — данните се въвеждат веднъж и стигат навсякъде.</p>
+        <button class="more" aria-expanded="false" aria-controls="pl-4"><span>Какво включва</span><i aria-hidden="true"></i></button>
+        <div class="more-panel" id="pl-4"><div><ul>
+          <li>Свързване на ERP, CRM, магазин, склад и счетоводство</li>
+          <li>Синхронизация на данни — веднага или по график</li>
+          <li>Връзки с банки, куриери, доставчици и портали</li>
+          <li>Почистване и обединяване на данни</li>
+          <li>Отчети и табла за управление</li>
+          <li>Наблюдение на връзките и известие при проблем</li>
+        </ul></div></div>
+      </article>
+
+      <article class="pillar" data-reveal>
+        <div class="p-top"><span class="p-num">05</span><svg class="p-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div>
+        <h3>Дигитални продажби и маркетинг</h3>
+        <p>Канали, които носят клиенти — и ясни отчети кое работи и колко струва.</p>
+        <button class="more" aria-expanded="false" aria-controls="pl-5"><span>Какво включва</span><i aria-hidden="true"></i></button>
+        <div class="more-panel" id="pl-5"><div><ul>
+          <li>Корпоративни сайтове и продуктови каталози</li>
+          <li>Онлайн магазини и B2B портали за поръчки</li>
+          <li>Продажби в маркетплейси и специализирани портали</li>
           <li>Реклама в търсачките и социалните мрежи</li>
-          <li>По-добро класиране в търсачките</li>
-          <li>Съдържание за сайта и социалните мрежи</li>
-          <li>Имейл кампании към вашите клиенти</li>
-          <li>Анализ и отчети: откъде идват клиентите</li>
-          <li>Повече продажби от същия брой посетители</li>
+          <li>По-добро класиране в търсачките (SEO)</li>
+          <li>Анализ на посещенията и продажбите</li>
         </ul></div></div>
       </article>
 
-      <!-- 4. Online stores -->
-      <article class="svc" data-reveal>
-        <div class="mini m-shop" aria-hidden="true">
-          <svg viewBox="0 0 280 120">
-            <rect x="20" y="14" width="54" height="92" rx="10" class="phone"/>
-            <rect x="28" y="26" width="17" height="17" rx="4" class="tile"/>
-            <rect x="49" y="26" width="17" height="17" rx="4" class="tile"/>
-            <rect x="28" y="47" width="17" height="17" rx="4" class="tile"/>
-            <rect x="49" y="47" width="17" height="17" rx="4" class="tile hot"/>
-            <rect x="28" y="72" width="38" height="10" rx="5" class="buy"/>
-            <line x1="82" y1="60" x2="250" y2="60" class="track"/>
-            <g class="box"><rect x="132" y="42" width="36" height="36" rx="6"/><path d="M132 54h36M150 42v12"/></g>
-            <g class="truck"><rect x="204" y="44" width="32" height="24" rx="4"/><path d="M236 50h10l6 8v10h-16z"/><circle cx="214" cy="72" r="5"/><circle cx="242" cy="72" r="5"/></g>
-            <circle cx="84" cy="60" r="6" class="pkt"/>
-          </svg>
+      <article class="pillar" data-reveal>
+        <div class="p-top"><span class="p-num">06</span><svg class="p-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>Поддръжка, облак и сигурност</h3>
+        <p>Системите ви работят надеждно — днес, утре и след година.</p>
+        <button class="more" aria-expanded="false" aria-controls="pl-6"><span>Какво включва</span><i aria-hidden="true"></i></button>
+        <div class="more-panel" id="pl-6"><div><ul>
+          <li>Хостинг и облачна инфраструктура</li>
+          <li>Архиви и възстановяване при проблем</li>
+          <li>Сигурност и контрол на достъпа</li>
+          <li>Наблюдение на системите и известия</li>
+          <li>Поддръжка с ясни срокове за реакция</li>
+          <li>Обновления и развитие</li>
+        </ul></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INDUSTRIES (tabs) ============ -->
+<section class="section section-tint" id="industrii">
+  <div class="wrap">
+    <header class="section-head" data-reveal>
+      <p class="kicker">Индустрии</p>
+      <h2>Решения според бранша, не според шаблона</h2>
+      <p class="sub">Всеки бранш има свои процеси. Изберете вашия и вижте какво обикновено изграждаме.</p>
+    </header>
+
+    <div class="ind" data-tabs data-reveal>
+      <div class="tabs-scroll">
+        <div class="tabs" role="tablist" aria-label="Индустрии">
+          <button role="tab" id="t-0" aria-controls="p-0" aria-selected="true">Търговия и е-търговия</button>
+          <button role="tab" id="t-1" aria-controls="p-1" aria-selected="false" tabindex="-1">Автомобили</button>
+          <button role="tab" id="t-2" aria-controls="p-2" aria-selected="false" tabindex="-1">Недвижими имоти</button>
+          <button role="tab" id="t-3" aria-controls="p-3" aria-selected="false" tabindex="-1">Производство</button>
+          <button role="tab" id="t-4" aria-controls="p-4" aria-selected="false" tabindex="-1">Дистрибуция и логистика</button>
+          <button role="tab" id="t-5" aria-controls="p-5" aria-selected="false" tabindex="-1">Услуги и туризъм</button>
+          <span class="tab-ind" aria-hidden="true"></span>
         </div>
-        <span class="svc-num">04</span>
-        <h3>Онлайн магазини и електронна търговия</h3>
-        <p>Магазин, удобен на телефон, в който плащанията, куриерите и доставчиците са свързани в една система.</p>
-        <button class="more" aria-expanded="false" aria-controls="more-4"><span>Какво включва</span><i aria-hidden="true"></i></button>
-        <div class="more-panel" id="more-4"><div><ul>
-          <li>Бърз магазин, който управлявате лесно сами</li>
-          <li>Онлайн плащания с карта и наложен платеж</li>
-          <li>Еконт, Спиди, BoxNow — товарителници автоматично</li>
-          <li>Продукти, цени и наличности от доставчиците</li>
-          <li>Продажби без собствен склад (дропшипинг)</li>
-          <li>Продажба и в големите онлайн платформи за търговия</li>
-        </ul></div></div>
-      </article>
+      </div>
 
-      <!-- 5. Business process software -->
-      <article class="svc" data-reveal>
-        <div class="mini m-kanban" aria-hidden="true">
-          <svg viewBox="0 0 280 120">
-            <rect x="16" y="12" width="76" height="96" rx="10" class="col"/>
-            <rect x="102" y="12" width="76" height="96" rx="10" class="col"/>
-            <rect x="188" y="12" width="76" height="96" rx="10" class="col"/>
-            <rect x="26" y="22" width="34" height="6" rx="3" class="hd"/>
-            <rect x="112" y="22" width="40" height="6" rx="3" class="hd"/>
-            <rect x="198" y="22" width="30" height="6" rx="3" class="hd"/>
-            <circle cx="250" cy="25" r="6" class="done-dot"/>
-            <rect x="24" y="38" width="60" height="18" rx="5" class="cd"/>
-            <rect x="110" y="38" width="60" height="18" rx="5" class="cd"/>
-            <rect x="196" y="38" width="60" height="18" rx="5" class="cd"/>
-            <rect x="24" y="84" width="60" height="18" rx="5" class="cd"/>
-            <g class="mover"><rect x="24" y="61" width="60" height="18" rx="5"/><rect x="31" y="68" width="28" height="4" rx="2" class="mv-ln"/></g>
-          </svg>
+      <div class="panels">
+        <div class="tpanel" role="tabpanel" id="p-0" aria-labelledby="t-0" tabindex="0">
+          <div class="tp-col"><h3>Предизвикателства</h3><ul class="li-x"><li>Много продукти и много канали за продажба</li><li>Ръчно обновяване на цени и наличности</li><li>Данните за клиентите са разпилени</li></ul></div>
+          <div class="tp-col"><h3>Какво изграждаме</h3><ul class="li-ok"><li>Онлайн магазин и B2B портал за поръчки</li><li>Връзка с доставчици и куриери — Еконт, Спиди, BoxNow</li><li>Склад и поръчки в една система</li><li>Реклама и анализ на продажбите</li></ul></div>
+          <div class="tp-col"><h3>Системи</h3><p class="chips"><span>Онлайн магазин</span><span>ERP</span><span>CRM</span><span>Склад</span><span>Куриери</span></p><a class="tp-cta" href="#kontakt">Обсъдете вашия случай →</a></div>
         </div>
-        <span class="svc-num">05</span>
-        <h3>Софтуер за управление на бизнес процеси</h3>
-        <p>Поръчки, склад, екип и клиенти на едно място — с автоматизации за повтарящата се работа.</p>
-        <button class="more" aria-expanded="false" aria-controls="more-5"><span>Какво включва</span><i aria-hidden="true"></i></button>
-        <div class="more-panel" id="more-5"><div><ul>
-          <li>Обработка на поръчки от един екран</li>
-          <li>Склад и наличности, винаги актуални</li>
-          <li>Задачи за екипа с отговорник и срок</li>
-          <li>База с клиенти и история на поръчките</li>
-          <li>Отчети с един клик и автоматични известия</li>
-          <li>Вътрешен портал за служители или партньори</li>
-        </ul></div></div>
-      </article>
-
-      <!-- 6. Integrations -->
-      <article class="svc" data-reveal>
-        <div class="mini m-int" aria-hidden="true">
-          <svg viewBox="0 0 280 120" class="anim">
-            <path id="ip0" d="M58 30 L140 60" class="wire"/>
-            <path id="ip1" d="M58 90 L140 60" class="wire"/>
-            <path id="ip2" d="M222 30 L140 60" class="wire"/>
-            <path id="ip3" d="M222 90 L140 60" class="wire"/>
-            <circle r="4" fill="#34d399"><animateMotion dur="2s" repeatCount="indefinite"><mpath href="#ip0"/></animateMotion></circle>
-            <circle r="4" fill="#a27cff"><animateMotion dur="2s" repeatCount="indefinite" begin="-.5s" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#ip1"/></animateMotion></circle>
-            <circle r="4" fill="#34d399"><animateMotion dur="2s" repeatCount="indefinite" begin="-1s"><mpath href="#ip2"/></animateMotion></circle>
-            <circle r="4" fill="#a27cff"><animateMotion dur="2s" repeatCount="indefinite" begin="-1.5s" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#ip3"/></animateMotion></circle>
-            <g class="sys"><rect x="22" y="16" width="44" height="28" rx="7"/><rect x="30" y="27" width="22" height="5" rx="2.5" class="g"/></g>
-            <g class="sys"><rect x="22" y="76" width="44" height="28" rx="7"/><rect x="30" y="87" width="26" height="5" rx="2.5" class="g"/></g>
-            <g class="sys"><rect x="214" y="16" width="44" height="28" rx="7"/><rect x="222" y="27" width="18" height="5" rx="2.5" class="g"/></g>
-            <g class="sys"><rect x="214" y="76" width="44" height="28" rx="7"/><rect x="222" y="87" width="24" height="5" rx="2.5" class="g"/></g>
-            <circle cx="140" cy="60" r="24" class="core-ring"/>
-            <circle cx="140" cy="60" r="18" class="core"/>
-            <path d="M147 53h-8a3.5 3.5 0 0 0 0 7h3a3.5 3.5 0 0 1 0 7h-8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
-          </svg>
+        <div class="tpanel" role="tabpanel" id="p-1" aria-labelledby="t-1" tabindex="0" hidden>
+          <div class="tp-col"><h3>Предизвикателства</h3><ul class="li-x"><li>Обявите се качват във всеки авто-портал поотделно</li><li>Запитвания идват по телефон, имейл и съобщения</li><li>Сделките трудно се проследяват до край</li></ul></div>
+          <div class="tp-col"><h3>Какво изграждаме</h3><ul class="li-ok"><li>Сайт с каталог на автомобилите и търсене</li><li>Запитвания и записване за тест-драйв онлайн</li><li>CRM за продажби с история на всеки клиент</li><li>Лизингов калкулатор</li><li>Автоматично публикуване в авто-порталите</li></ul></div>
+          <div class="tp-col"><h3>Системи</h3><p class="chips"><span>Каталог</span><span>CRM</span><span>Авто-портали</span><span>Лизинг</span><span>Анализи</span></p><a class="tp-cta" href="#kontakt">Обсъдете вашия случай →</a></div>
         </div>
-        <span class="svc-num">06</span>
-        <h3>Интеграция на системи и автоматизация</h3>
-        <p>Свързваме програмите ви, за да обменят данни сами — без преписване от едно място на друго.</p>
-        <button class="more" aria-expanded="false" aria-controls="more-6"><span>Какво включва</span><i aria-hidden="true"></i></button>
-        <div class="more-panel" id="more-6"><div><ul>
-          <li>Магазин ↔ счетоводна и складова програма</li>
-          <li>Магазин ↔ куриери: товарителници и проследяване</li>
-          <li>Доставчици ↔ магазин: продукти, цени, наличности</li>
-          <li>Обща база с клиенти за всички системи</li>
-          <li>Автоматизиране на ръчна, повтаряща се работа</li>
-          <li>Връзки с външни програми и услуги</li>
-        </ul></div></div>
-      </article>
+        <div class="tpanel" role="tabpanel" id="p-2" aria-labelledby="t-2" tabindex="0" hidden>
+          <div class="tp-col"><h3>Предизвикателства</h3><ul class="li-x"><li>Един имот — много портали за обяви</li><li>Брокерите работят в отделни таблици</li><li>Огледи и сделки без обща картина</li></ul></div>
+          <div class="tp-col"><h3>Какво изграждаме</h3><ul class="li-ok"><li>Сайт с каталог на имотите и удобно търсене</li><li>CRM за брокери — клиенти, огледи, оферти</li><li>Синхронизация с имотните портали</li><li>Виртуални огледи</li><li>Управление на сделката от запитване до договор</li></ul></div>
+          <div class="tp-col"><h3>Системи</h3><p class="chips"><span>Каталог</span><span>CRM</span><span>Имотни портали</span><span>Календар</span><span>Документи</span></p><a class="tp-cta" href="#kontakt">Обсъдете вашия случай →</a></div>
+        </div>
+        <div class="tpanel" role="tabpanel" id="p-3" aria-labelledby="t-3" tabindex="0" hidden>
+          <div class="tp-col"><h3>Предизвикателства</h3><ul class="li-x"><li>Планиране в таблици и „на око“</li><li>Материали, които липсват в последния момент</li><li>Трудна проследимост на партидите</li></ul></div>
+          <div class="tp-col"><h3>Какво изграждаме</h3><ul class="li-ok"><li>Внедряване на ERP — включително SAP</li><li>Планиране на производството според поръчките</li><li>Склад и материали, винаги актуални</li><li>Проследимост и контрол на качеството</li><li>Отчети за управлението</li></ul></div>
+          <div class="tp-col"><h3>Системи</h3><p class="chips"><span>ERP / SAP</span><span>Планиране</span><span>Склад</span><span>Качество</span><span>Анализи</span></p><a class="tp-cta" href="#kontakt">Обсъдете вашия случай →</a></div>
+        </div>
+        <div class="tpanel" role="tabpanel" id="p-4" aria-labelledby="t-4" tabindex="0" hidden>
+          <div class="tp-col"><h3>Предизвикателства</h3><ul class="li-x"><li>Поръчки от клиенти по телефон и имейл</li><li>Много доставчици и ценови листи</li><li>Доставки без проследяване</li></ul></div>
+          <div class="tp-col"><h3>Какво изграждаме</h3><ul class="li-ok"><li>B2B портал, в който клиентите поръчват сами</li><li>Склад с баркод скенери</li><li>Планиране на маршрути</li><li>Връзки с куриери и доставчици</li><li>Отчети за продажби и наличности</li></ul></div>
+          <div class="tp-col"><h3>Системи</h3><p class="chips"><span>B2B портал</span><span>ERP</span><span>Склад</span><span>Куриери</span><span>Маршрути</span></p><a class="tp-cta" href="#kontakt">Обсъдете вашия случай →</a></div>
+        </div>
+        <div class="tpanel" role="tabpanel" id="p-5" aria-labelledby="t-5" tabindex="0" hidden>
+          <div class="tp-col"><h3>Предизвикателства</h3><ul class="li-x"><li>Резервации по телефон и в бележник</li><li>Клиенти, които не идват на часа си</li><li>Ръчни напомняния и плащания</li></ul></div>
+          <div class="tp-col"><h3>Какво изграждаме</h3><ul class="li-ok"><li>Онлайн резервации и общ календар</li><li>Онлайн плащания и депозити</li><li>Клиентски профили и история</li><li>Автоматични напомняния и съобщения</li><li>Отзиви и покани за повторно посещение</li></ul></div>
+          <div class="tp-col"><h3>Системи</h3><p class="chips"><span>Резервации</span><span>Плащания</span><span>CRM</span><span>Съобщения</span><span>Анализи</span></p><a class="tp-cta" href="#kontakt">Обсъдете вашия случай →</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
+<!-- ============ CONNECTED BUSINESS ============ -->
+<section class="section section-dark" id="svarzan">
+  <div class="wrap">
+    <header class="section-head center" data-reveal>
+      <p class="kicker kicker-light">Свързаният бизнес</p>
+      <h2>Една система в центъра. Всичко останало — свързано с нея.</h2>
+      <p class="sub">Изберете звено, за да видите какви данни се движат и какво спира да се прави на ръка.</p>
+    </header>
+
+    <div class="cb" data-cb data-reveal>
+      <div class="graph graph-cb" data-graph data-rx="0.39" data-ry="0.40" data-start="-90">
+        <svg class="g-lines anim"></svg>
+        <div class="g-core g-core-cb"><small>Ядро</small><b>ERP / бизнес система</b></div>
+        <ul class="g-nodes" role="list">
+          <li><button class="g-node" data-k="0" aria-pressed="true">Продажби и CRM</button></li>
+          <li><button class="g-node" data-k="1" aria-pressed="false">Онлайн канали</button></li>
+          <li><button class="g-node" data-k="2" aria-pressed="false">Склад</button></li>
+          <li><button class="g-node" data-k="3" aria-pressed="false">Производство</button></li>
+          <li><button class="g-node" data-k="4" aria-pressed="false">Финанси</button></li>
+          <li><button class="g-node" data-k="5" aria-pressed="false">Маркетинг</button></li>
+          <li><button class="g-node" data-k="6" aria-pressed="false">Анализи</button></li>
+        </ul>
+      </div>
+
+      <div class="cb-panel" aria-live="polite">
+        <div class="cbp show">
+          <p class="cbp-k">01 / 07</p><h3>Продажби и CRM</h3>
+          <p class="cbp-l">Какво се свързва</p><p>Клиенти, оферти, поръчки и договори — с цялата история на едно място.</p>
+          <p class="cbp-l">Какво се автоматизира</p><ul><li>Оферти от готови шаблони</li><li>Напомняния за следващ контакт</li><li>Поръчката отива директно в склада и финансите</li></ul>
+        </div>
+        <div class="cbp">
+          <p class="cbp-k">02 / 07</p><h3>Онлайн канали</h3>
+          <p class="cbp-l">Какво се свързва</p><p>Сайт, онлайн магазин, B2B портал, маркетплейси и специализирани портали за обяви.</p>
+          <p class="cbp-l">Какво се автоматизира</p><ul><li>Публикуване на продукти и обяви навсякъде наведнъж</li><li>Запитванията влизат директно в CRM</li><li>Еднакви цени и наличности във всички канали</li></ul>
+        </div>
+        <div class="cbp">
+          <p class="cbp-k">03 / 07</p><h3>Склад</h3>
+          <p class="cbp-l">Какво се свързва</p><p>Наличности, доставки, движения на стока и партиди.</p>
+          <p class="cbp-l">Какво се автоматизира</p><ul><li>Заявка към доставчика при минимално количество</li><li>Резервиране на стока при поръчка</li><li>Инвентаризация с баркод скенер</li></ul>
+        </div>
+        <div class="cbp">
+          <p class="cbp-k">04 / 07</p><h3>Производство</h3>
+          <p class="cbp-l">Какво се свързва</p><p>Рецептури и спецификации, поръчки за производство, материали и капацитет.</p>
+          <p class="cbp-l">Какво се автоматизира</p><ul><li>Планиране според реалните поръчки</li><li>Изписване на материалите при производство</li><li>Проследимост на всяка партида</li></ul>
+        </div>
+        <div class="cbp">
+          <p class="cbp-k">05 / 07</p><h3>Финанси</h3>
+          <p class="cbp-l">Какво се свързва</p><p>Фактури, плащания, разходи и счетоводство.</p>
+          <p class="cbp-l">Какво се автоматизира</p><ul><li>Фактура при изпълнена поръчка</li><li>Засичане на получените плащания</li><li>Данни към счетоводството без преписване</li></ul>
+        </div>
+        <div class="cbp">
+          <p class="cbp-k">06 / 07</p><h3>Маркетинг</h3>
+          <p class="cbp-l">Какво се свързва</p><p>Кампании, контакти, реклами и имейли.</p>
+          <p class="cbp-l">Какво се автоматизира</p><ul><li>Групи клиенти според реалните покупки</li><li>Имейли при определено събитие</li><li>Кой канал носи продажби — без догадки</li></ul>
+        </div>
+        <div class="cbp">
+          <p class="cbp-k">07 / 07</p><h3>Анализи</h3>
+          <p class="cbp-l">Какво се свързва</p><p>Продажби, печалба, наличности и работа на екипа — от всички системи.</p>
+          <p class="cbp-l">Какво се автоматизира</p><ul><li>Табла за управление, винаги актуални</li><li>Седмични отчети по имейл</li><li>Известие при отклонение от плана</li></ul>
+        </div>
+        <button class="cb-play" aria-pressed="false"><span class="fp-pause">Пауза</span><span class="fp-play">Продължи обиколката</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MANUAL vs CONNECTED ============ -->
+<section class="section section-compare">
+  <div class="wrap">
+    <div class="compare-box" data-compare data-reveal>
+      <div class="cmp-head">
+        <h3>Как изглежда един работен ден…</h3>
+        <div class="seg" role="group" aria-label="Сравнение">
+          <button type="button" data-mode="man" aria-pressed="true">Ръчно</button>
+          <button type="button" data-mode="auto" aria-pressed="false">Свързано</button>
+          <span class="seg-pill" aria-hidden="true"></span>
+        </div>
+      </div>
+      <ul class="cmp-rows">
+        <li style="--k:0"><span class="topic">Данни</span><span class="val"><span class="man">Едни и същи данни се въвеждат в няколко програми</span><span class="auto">Въвеждат се веднъж и стигат навсякъде</span></span></li>
+        <li style="--k:1"><span class="topic">Оферти и поръчки</span><span class="val"><span class="man">Оферти в отделни файлове, поръчки по телефон</span><span class="auto">Оферти и поръчки в една система, с история</span></span></li>
+        <li style="--k:2"><span class="topic">Склад и производство</span><span class="val"><span class="man">Наличностите се проверяват на място</span><span class="auto">Наличностите се виждат веднага, от всяко място</span></span></li>
+        <li style="--k:3"><span class="topic">Отчети</span><span class="val"><span class="man">Сглобяват се ръчно в таблици</span><span class="auto">Табла за управление, винаги актуални</span></span></li>
+        <li style="--k:4"><span class="topic">Екип и задачи</span><span class="val"><span class="man">Задачите се губят в съобщения</span><span class="auto">Всяка задача има отговорник и срок</span></span></li>
+      </ul>
     </div>
   </div>
 </section>
 
 <!-- ============ PROCESS (sticky scroll) ============ -->
-<section class="section process" id="proces">
+<section class="section section-tint process" id="proces">
   <div class="wrap process-grid">
     <div class="process-side">
       <header class="section-head" data-reveal>
         <p class="kicker">Процес</p>
-        <h2>Шест стъпки от идеята до растежа</h2>
+        <h2>Седем етапа от идеята до работещата система</h2>
         <p class="sub">Знаете какво получавате, колко струва и кога ще е готово — още преди да започнем.</p>
       </header>
       <ol class="rail" aria-hidden="true">
-        <li>Консултация</li><li>Анализ и план</li><li>Изграждане</li><li>Интеграция</li><li>Пускане</li><li>Растеж</li>
+        <li>Откриване</li><li>Анализ и архитектура</li><li>Планиране и оферта</li><li>Изграждане и внедряване</li><li>Интеграция и данни</li><li>Обучение и старт</li><li>Поддръжка и развитие</li>
         <span class="rail-fill"></span>
       </ol>
     </div>
 
     <ol class="psteps">
       <span class="psteps-fill" aria-hidden="true"></span>
-      <li class="pstep">
-        <span class="pnum">01</span>
-        <div><h3>Консултация</h3>
-        <p>Безплатен разговор: как работите днес, какво ви спира и какво искате да постигнете.</p>
-        <p class="pget">Получавате: ясна картина къде е най-голямата полза.</p></div>
-      </li>
-      <li class="pstep">
-        <span class="pnum">02</span>
-        <div><h3>Анализ и план</h3>
-        <p>Разглеждаме процесите и системите ви и предлагаме конкретно решение.</p>
-        <p class="pget">Получавате: план с цена и срокове. Без скрити такси.</p></div>
-      </li>
-      <li class="pstep">
-        <span class="pnum">03</span>
-        <div><h3>Изграждане</h3>
-        <p>Създаваме магазина, програмите и рекламите. Виждате напредъка по пътя, не само накрая.</p>
-        <p class="pget">Получавате: работещи части, които можете да пробвате.</p></div>
-      </li>
-      <li class="pstep">
-        <span class="pnum">04</span>
-        <div><h3>Интеграция</h3>
-        <p>Свързваме всичко: магазин, склад, счетоводство, куриери и доставчици.</p>
-        <p class="pget">Получавате: данни, които сами отиват където трябва.</p></div>
-      </li>
-      <li class="pstep">
-        <span class="pnum">05</span>
-        <div><h3>Пускане</h3>
-        <p>Тестваме, пускаме на живо и обучаваме екипа ви на разбираем език.</p>
-        <p class="pget">Получавате: система, с която екипът ви работи уверено.</p></div>
-      </li>
-      <li class="pstep">
-        <span class="pnum">06</span>
-        <div><h3>Растеж</h3>
-        <p>Следим резултатите, подобряваме и добавяме нови звена, когато бизнесът порасне.</p>
-        <p class="pget">Получавате: партньор, който остава до вас.</p></div>
-      </li>
+      <li class="pstep"><span class="pnum">01</span><div><h3>Откриване</h3><p>Безплатен разговор за бизнеса ви, целите и това, което ви пречи днес.</p><p class="pget">Получавате: ясна картина къде е най-голямата полза.</p></div></li>
+      <li class="pstep"><span class="pnum">02</span><div><h3>Анализ и архитектура</h3><p>Разглеждаме процесите, системите и данните и проектираме как всичко да се свърже.</p><p class="pget">Получавате: схема на бъдещата система.</p></div></li>
+      <li class="pstep"><span class="pnum">03</span><div><h3>Планиране и оферта</h3><p>Етапи, срокове и бюджет — черно на бяло, преди да започнем.</p><p class="pget">Получавате: оферта без скрити разходи.</p></div></li>
+      <li class="pstep"><span class="pnum">04</span><div><h3>Изграждане и внедряване</h3><p>Настройваме платформите и разработваме това, което липсва — на кратки етапи.</p><p class="pget">Получавате: работещи части, които виждате по пътя.</p></div></li>
+      <li class="pstep"><span class="pnum">05</span><div><h3>Интеграция и миграция на данни</h3><p>Свързваме системите и пренасяме данните от старите програми — проверени и почистени.</p><p class="pget">Получавате: данни, които сами стигат където трябва.</p></div></li>
+      <li class="pstep"><span class="pnum">06</span><div><h3>Обучение и старт</h3><p>Обучаваме екипа, пускаме на живо и сме до вас в първите седмици.</p><p class="pget">Получавате: екип, който работи уверено с новата система.</p></div></li>
+      <li class="pstep"><span class="pnum">07</span><div><h3>Поддръжка и развитие</h3><p>Следим, поддържаме и развиваме системите заедно с бизнеса ви.</p><p class="pget">Получавате: партньор с ясни срокове за реакция.</p></div></li>
     </ol>
   </div>
 </section>
 
-<!-- ============ ORDER FLOW ============ -->
-<section class="section section-dark flow-sec" id="potok">
-  <div class="wrap">
-    <header class="section-head center" data-reveal>
-      <p class="kicker kicker-light">Автоматизация</p>
-      <h2>Как тече една поръчка, когато всичко е свързано</h2>
-      <p class="sub">Проследете пътя ѝ. Натиснете която и да е стъпка, за да видите какво се случва без ваша намеса.</p>
-    </header>
-
-    <div class="flow" data-flow data-reveal style="--i:0">
-      <div class="flow-track" aria-hidden="true"><span class="flow-fill"></span><span class="flow-dot"></span></div>
-      <ol class="flow-stations">
-        <li><button class="station active" aria-pressed="true" data-k="0"><span class="st-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span class="st-l">Клиент</span></button></li>
-        <li><button class="station" aria-pressed="false" data-k="1"><span class="st-ic"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg></span><span class="st-l">Магазин</span></button></li>
-        <li><button class="station" aria-pressed="false" data-k="2"><span class="st-ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span><span class="st-l">Плащане</span></button></li>
-        <li><button class="station" aria-pressed="false" data-k="3"><span class="st-ic"><svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/></svg></span><span class="st-l">Склад / доставчик</span></button></li>
-        <li><button class="station" aria-pressed="false" data-k="4"><span class="st-ic"><svg viewBox="0 0 24 24"><path d="M2 16V6h12v10m0-7h4l4 4v3h-8"/><circle cx="7" cy="17.5" r="2"/><circle cx="17" cy="17.5" r="2"/></svg></span><span class="st-l">Куриер</span></button></li>
-        <li><button class="station" aria-pressed="false" data-k="5"><span class="st-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></span><span class="st-l">Доставено</span></button></li>
-      </ol>
-
-      <div class="flow-caption" aria-live="polite">
-        <p class="cap show"><b>Клиентът поръчва.</b> Намира продукта ви чрез реклама или търсачка и поръчва от телефона си.</p>
-        <p class="cap"><b>Магазинът приема поръчката.</b> Клиентът веднага получава потвърждение, а вие — известие.</p>
-        <p class="cap"><b>Плащането се отбелязва само.</b> Карта или наложен платеж — статусът се обновява без ръчна проверка.</p>
-        <p class="cap"><b>Наличността се намалява сама.</b> Ако стоката е при доставчик, поръчката отива директно при него.</p>
-        <p class="cap"><b>Товарителницата е готова.</b> Еконт, Спиди или BoxNow — създава се автоматично, без преписване.</p>
-        <p class="cap"><b>Пратката е при клиента.</b> Той има номер за проследяване, а вие виждате всичко в един отчет.</p>
-      </div>
-      <button class="flow-play" aria-pressed="false"><span class="fp-pause">Пауза</span><span class="fp-play">Пусни отново</span></button>
-    </div>
-  </div>
-</section>
-
-<!-- ============ BENEFITS ============ -->
-<section class="section" id="polzi">
+<!-- ============ WHY US ============ -->
+<section class="section section-dark" id="zashto">
   <div class="wrap">
     <header class="section-head" data-reveal>
-      <p class="kicker">Защо SI Business</p>
-      <h2>По-малко ръчна работа. Повече време за бизнеса.</h2>
+      <p class="kicker kicker-light">Защо SI Business</p>
+      <h2>Принципи, по които работим</h2>
     </header>
-
-    <div class="who" data-stagger>
-      <div class="who-item" data-reveal><strong>Търговци и онлайн магазини</strong><span>Много продукти, доставчици и куриери, които искате да работят без постоянно ръчно обновяване.</span></div>
-      <div class="who-item" data-reveal><strong>Фирми с много ръчна работа</strong><span>Таблици, преписване и задачи, които се губят — време е за една обща система.</span></div>
-      <div class="who-item" data-reveal><strong>Бизнеси, които тепърва започват онлайн</strong><span>Искате да стартирате правилно от първия ден, с ясен план и без излишни разходи.</span></div>
-    </div>
-
-    <div class="compare-box" data-compare data-reveal>
-      <div class="cmp-head">
-        <h3>Как изглежда един ден…</h3>
-        <div class="seg" role="group" aria-label="Сравнение">
-          <button type="button" data-mode="man" aria-pressed="true">Ръчно</button>
-          <button type="button" data-mode="auto" aria-pressed="false">Със SI Business</button>
-          <span class="seg-pill" aria-hidden="true"></span>
-        </div>
-      </div>
-      <ul class="cmp-rows">
-        <li style="--k:0"><span class="topic">Цени и наличности</span><span class="val"><span class="man">Копирате ги на ръка от доставчика</span><span class="auto">Обновяват се сами, по график</span></span></li>
-        <li style="--k:1"><span class="topic">Товарителници</span><span class="val"><span class="man">Попълвате всяка поотделно</span><span class="auto">Създават се автоматично с поръчката</span></span></li>
-        <li style="--k:2"><span class="topic">Отчети</span><span class="val"><span class="man">Събирате данни от няколко места</span><span class="auto">Всичко е на един екран</span></span></li>
-        <li style="--k:3"><span class="topic">Реклами</span><span class="val"><span class="man">Пускат се „на усет“</span><span class="auto">Знаете коя реклама носи продажби</span></span></li>
-        <li style="--k:4"><span class="topic">Екип и задачи</span><span class="val"><span class="man">Задачите се губят в бележки и съобщения</span><span class="auto">Всяка задача има отговорник и срок</span></span></li>
-      </ul>
+    <div class="principles" data-stagger>
+      <div class="pr" data-reveal><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z"/><path d="M8 12l3 3 5-6"/></svg><h3>Един партньор за всичко</h3><p>Стратегия, системи, софтуер, интеграции и маркетинг — без да координирате няколко различни изпълнители.</p></div>
+      <div class="pr" data-reveal><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M4 17h6"/><path d="M17 4l3 3-3 3"/><path d="M13 14l3 3-3 3"/></svg><h3>Решение според бизнеса, не според софтуера</h3><p>Понякога най-добрият избор е готова платформа като SAP, понякога — софтуер по поръчка. Препоръчваме това, което ви носи най-много.</p></div>
+      <div class="pr" data-reveal><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M9 9h6M9 13h6M9 17h3"/></svg><h3>Прозрачни цени и срокове</h3><p>Ясен обхват, етапи и бюджет преди старта. Без изненади по пътя.</p></div>
+      <div class="pr" data-reveal><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3"/><path d="M5 11h14v10H5z"/><path d="M12 15v2"/></svg><h3>Вашите данни и код остават ваши</h3><p>Вие притежавате данните, достъпите и изработения за вас софтуер.</p></div>
+      <div class="pr" data-reveal><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg><h3>Дългосрочна поддръжка</h3><p>Оставаме и след старта — поддръжка, развитие и ясни срокове за реакция.</p></div>
+      <div class="pr" data-reveal><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg><h3>Сигурност по подразбиране</h3><p>Архиви, контрол на достъпа и защита на данните са част от всяко решение, не допълнение.</p></div>
     </div>
   </div>
 </section>
 
 <!-- ============ FAQ ============ -->
-<section class="section section-tint" id="vaprosi">
+<section class="section" id="vaprosi">
   <div class="wrap narrow">
     <header class="section-head" data-reveal>
       <p class="kicker">Въпроси</p>
@@ -509,28 +482,28 @@
 
     <div class="faq" data-stagger>
       <div class="faq-item" data-reveal>
-        <h3><button class="faq-q" aria-expanded="false" aria-controls="fa1">Трябва ли да разбирам от технологии?<i aria-hidden="true"></i></button></h3>
-        <div class="faq-a" id="fa1"><div><p>Не. Ние поемаме техническата част, а вие получавате система, която се управлява лесно. Обясняваме всичко на разбираем език и обучаваме екипа ви.</p></div></div>
+        <h3><button class="faq-q" aria-expanded="false" aria-controls="fa1">Подходящо ли е за малък бизнес?<i aria-hidden="true"></i></button></h3>
+        <div class="faq-a" id="fa1"><div><p>Да. Започваме от реалните нужди и бюджета — понякога това е една добре свързана система, понякога само автоматизация на най-тежкия процес. Решенията растат заедно с бизнеса.</p></div></div>
       </div>
       <div class="faq-item" data-reveal>
-        <h3><button class="faq-q" aria-expanded="false" aria-controls="fa2">Вече имам сайт и програми. Започваме ли отначало?<i aria-hidden="true"></i></button></h3>
-        <div class="faq-a" id="fa2"><div><p>Обикновено не. Често най-изгодно е да свържем и подобрим това, което вече имате. На консултацията ще ви кажем честно кое си струва да остане и кое — да се смени.</p></div></div>
+        <h3><button class="faq-q" aria-expanded="false" aria-controls="fa2">SAP или софтуер по поръчка — кое е по-добре?<i aria-hidden="true"></i></button></h3>
+        <div class="faq-a" id="fa2"><div><p>Зависи от бизнеса. Готовата платформа е силна, когато процесите ви са близки до стандартните. Софтуерът по поръчка е по-добър, когато правите нещо по свой начин. Често най-доброто е комбинация — и ние ще ви препоръчаме честно.</p></div></div>
       </div>
       <div class="faq-item" data-reveal>
-        <h3><button class="faq-q" aria-expanded="false" aria-controls="fa3">Може ли да започнем само с една услуга?<i aria-hidden="true"></i></button></h3>
-        <div class="faq-a" id="fa3"><div><p>Да. Можете да започнете например само с магазин или само с реклами и да добавяте звена постепенно. Всичко, което правим, е готово да се свърже с останалото по-късно.</p></div></div>
+        <h3><button class="faq-q" aria-expanded="false" aria-controls="fa3">Колко време отнема внедряване на ERP?<i aria-hidden="true"></i></button></h3>
+        <div class="faq-a" id="fa3"><div><p>Зависи от обхвата — броя на модулите, данните за пренасяне и връзките с други системи. Работим на етапи, така че първите резултати идват рано. Точният график е част от офертата.</p></div></div>
       </div>
       <div class="faq-item" data-reveal>
-        <h3><button class="faq-q" aria-expanded="false" aria-controls="fa4">Колко време отнема?<i aria-hidden="true"></i></button></h3>
-        <div class="faq-a" id="fa4"><div><p>Зависи от обема. Свързване с куриер или доставчик обикновено отнема дни, а цял нов магазин или система — няколко седмици. Точният срок е записан в офертата.</p></div></div>
+        <h3><button class="faq-q" aria-expanded="false" aria-controls="fa4">Работите ли със системите, които вече имаме?<i aria-hidden="true"></i></button></h3>
+        <div class="faq-a" id="fa4"><div><p>Да. Често най-изгодно е да свържем и подобрим това, което вече работи. На консултацията ще ви кажем честно кое си струва да остане и кое — да се смени.</p></div></div>
       </div>
       <div class="faq-item" data-reveal>
         <h3><button class="faq-q" aria-expanded="false" aria-controls="fa5">Колко струва?<i aria-hidden="true"></i></button></h3>
-        <div class="faq-a" id="fa5"><div><p>Всеки проект е различен, затова първо говорим, а после даваме конкретна цена. Консултацията е безплатна и не ви задължава с нищо.</p></div></div>
+        <div class="faq-a" id="fa5"><div><p>Всеки проект е различен, затова първо анализираме, а после даваме конкретна цена по етапи. Консултацията е безплатна и не ви задължава с нищо.</p></div></div>
       </div>
       <div class="faq-item" data-reveal>
-        <h3><button class="faq-q" aria-expanded="false" aria-controls="fa6">Какво става след пускането?<i aria-hidden="true"></i></button></h3>
-        <div class="faq-a" id="fa6"><div><p>Не изчезваме. Предлагаме поддръжка, следим дали връзките между системите работят и помагаме с реклами и нови идеи за растеж.</p></div></div>
+        <h3><button class="faq-q" aria-expanded="false" aria-controls="fa6">Какво става след старта?<i aria-hidden="true"></i></button></h3>
+        <div class="faq-a" id="fa6"><div><p>Оставаме до вас: поддръжка с ясни срокове за реакция, наблюдение на системите, обновления и развитие, когато бизнесът порасне.</p></div></div>
       </div>
     </div>
   </div>
@@ -588,9 +561,10 @@
       <p class="footer-slogan"><span>Your Partner in Digital Growth</span><span class="sep"> · </span><span>Вашият партньор в дигиталния растеж</span></p>
     </div>
     <nav class="footer-nav" aria-label="Навигация в долната част">
-      <a href="#uslugi">Услуги</a>
+      <a href="#resheniya">Решения</a>
+      <a href="#industrii">Индустрии</a>
       <a href="#proces">Процес</a>
-      <a href="#potok">Автоматизация</a>
+      <a href="#zashto">Защо нас</a>
       <a href="#vaprosi">Въпроси</a>
       <a href="#kontakt">Контакт</a>
     </nav>

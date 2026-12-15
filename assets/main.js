@@ -114,6 +114,53 @@
   $$('.pillar .more').forEach(function (b) { bindExpander(b, b.closest('.pillar')); });
   $$('.faq-q').forEach(function (b) { bindExpander(b, b.closest('.faq-item')); });
 
+
+  /* ---------- One partner instead of three: broken links -> one connected hub ---------- */
+  var isl = $('[data-islands]');
+  if (isl) {
+    var stage = $('.isl-stage', isl), isvg = $('.isl-lines', isl), client = $('.isl-client', isl), isles = $$('.isl', isl);
+    var iBtns = $$('.seg button', isl), iTouched = false;
+    var links = isles.map(function () {
+      var g = d.createElementNS(NS, 'g'), pth = d.createElementNS(NS, 'path'), m = d.createElementNS(NS, 'g');
+      pth.setAttribute('class', 'isl-line'); m.setAttribute('class', 'isl-break');
+      var c = d.createElementNS(NS, 'circle'); c.setAttribute('r', '10');
+      var x = d.createElementNS(NS, 'path'); x.setAttribute('d', 'M-3.5 -3.5 L3.5 3.5 M3.5 -3.5 L-3.5 3.5');
+      m.appendChild(c); m.appendChild(x); g.appendChild(pth); g.appendChild(m); isvg.appendChild(g);
+      return { p: pth, m: m };
+    });
+    var layoutIsl = function () {
+      var sr = stage.getBoundingClientRect(); if (!sr.width) return;
+      isvg.setAttribute('viewBox', '0 0 ' + sr.width + ' ' + sr.height);
+      var cr = client.getBoundingClientRect(), cx = cr.left - sr.left + cr.width / 2, cy = cr.top - sr.top + cr.height / 2, rc = cr.width / 2;
+      isles.forEach(function (el, i) {
+        /* offsetWidth/Height ignore the small rotation, centre comes from the bounding box */
+        var r = el.getBoundingClientRect(), ex = r.left - sr.left + r.width / 2, ey = r.top - sr.top + r.height / 2;
+        var dx = ex - cx, dy = ey - cy, L = Math.sqrt(dx * dx + dy * dy) || 1, ux = dx / L, uy = dy / L;
+        var hw = el.offsetWidth / 2, hh = el.offsetHeight / 2;
+        var ri = Math.min(Math.abs(ux) > 1e-3 ? hw / Math.abs(ux) : 1e9, Math.abs(uy) > 1e-3 ? hh / Math.abs(uy) : 1e9);
+        var t = rc + Math.max(0, L - rc - ri) / 2;
+        links[i].p.setAttribute('d', 'M' + cx.toFixed(1) + ' ' + cy.toFixed(1) + ' L' + ex.toFixed(1) + ' ' + ey.toFixed(1));
+        links[i].m.setAttribute('transform', 'translate(' + (cx + ux * t).toFixed(1) + ' ' + (cy + uy * t).toFixed(1) + ')');
+      });
+    };
+    var setIsl = function (one) {
+      isl.classList.toggle('one', one);
+      iBtns.forEach(function (b) { b.setAttribute('aria-pressed', (b.getAttribute('data-mode') === 'one') === one ? 'true' : 'false'); });
+    };
+    iBtns.forEach(function (b) { b.addEventListener('click', function () { iTouched = true; setIsl(b.getAttribute('data-mode') === 'one'); }); });
+    layoutIsl();
+    if (d.fonts && d.fonts.ready) d.fonts.ready.then(layoutIsl);
+    window.addEventListener('load', layoutIsl);
+    if ('ResizeObserver' in window) new ResizeObserver(layoutIsl).observe(stage); else window.addEventListener('resize', layoutIsl);
+    if (reduce || !hasIO) setIsl(true);
+    else {
+      var iio = new IntersectionObserver(function (en) {
+        if (en[0].isIntersecting) { iio.disconnect(); setTimeout(function () { if (!iTouched) setIsl(true); }, 2400); }
+      }, { threshold: 0.55 });
+      iio.observe(stage);
+    }
+  }
+
   /* ---------- Industries tabs ---------- */
   var tabsWrap = $('[data-tabs]');
   var selectTab;
